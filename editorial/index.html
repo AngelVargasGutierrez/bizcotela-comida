@@ -79,7 +79,22 @@ a{color:inherit}
 .carta .lead{margin:3vh 0 7vh;font-size:1rem;max-width:52ch;line-height:1.55;opacity:.75}
 .cols{columns:2 460px;column-gap:clamp(28px,5vw,72px)}
 .cat{break-inside:avoid;margin-bottom:44px}
-.cat h3{font:700 clamp(1.6rem,3vw,2.3rem)/1 var(--serif);font-style:italic;color:var(--wine);letter-spacing:-.02em;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.cat h3{position:relative;font:700 clamp(1.6rem,3vw,2.3rem)/1 var(--serif);font-style:italic;color:var(--wine);letter-spacing:-.02em;padding-bottom:10px}
+.cat h3::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform-origin:left;transition:transform .9s cubic-bezier(.23,1,.32,1)}
+/* animaciones de la carta: solo transform y opacity, con escalonado por fila */
+.js .cat h3::after{transform:scaleX(0)}
+.js .cat .note,.js .cat li,.js .carta .lead{opacity:0;transform:translateY(22px);transition:opacity .55s cubic-bezier(.23,1,.32,1),transform .55s cubic-bezier(.23,1,.32,1);transition-delay:calc(var(--i,0)*45ms)}
+.js .cat .dt{transform:translateY(-4px) scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.23,1,.32,1);transition-delay:calc(var(--i,0)*45ms + 120ms)}
+.js .cat.in h3::after{transform:none}
+.js .cat.in .note,.js .cat.in li,.js .carta.in .lead{opacity:1;transform:none}
+.js .cat.in .dt{transform:translateY(-4px)}
+.carta h2 .ch{display:inline-block;transition:transform .9s cubic-bezier(.23,1,.32,1),opacity .6s;transition-delay:calc(var(--k)*40ms)}
+.js .carta h2 .ch{transform:translateY(105%);opacity:0}
+.js .carta.in h2 .ch{transform:none;opacity:1}
+.carta h2 .wrapw{display:block;overflow:clip;padding-bottom:.08em}
+.cat li{transition:background .2s}
+@media (hover:hover) and (pointer:fine){.cat li:hover .n{transform:translateX(6px)}.cat li:hover b{color:var(--wine)}}
+.cat .n,.cat b{transition:transform .3s cubic-bezier(.23,1,.32,1),color .2s}
 .cat .note{font-size:.85rem;opacity:.65;margin-top:8px}
 .cat ul{list-style:none}
 .cat li{display:flex;align-items:baseline;gap:10px;padding:11px 0}
@@ -129,6 +144,8 @@ a{color:inherit}
  .scene .count{top:62px}
 }
 @media (prefers-reduced-motion:reduce){
+ .js .cat li,.js .cat .note,.js .carta .lead{transform:none}
+ .js .cat h3::after,.js .cat .dt,.js .carta h2 .ch{transform:none;transition:opacity .3s}
  #sheet,#sheet .p,#cb{transition:none}
  .scene,.hero,.gal{height:auto}
  .stage{position:relative;height:auto;min-height:100svh}
@@ -251,6 +268,17 @@ var MENU={
  'Bebidas y helados':{items:[['Milkshake',16,'Oreo, mango, fresa, ópera, vainilla, chocolate o lúcuma'],['Helado de tres bolas',null],['Banana split',null],['Copa de helado',null],['Café, americano y caramel latte',null,'Consulta precios en la tienda']]}
 };
 $('#cols').innerHTML=Object.keys(MENU).map(function(k){var g=MENU[k];return '<div class="cat"><h3>'+k+'</h3>'+(g.note?'<div class="note">'+g.note+'</div>':'')+'<ul>'+g.items.map(function(it){var n=it[0],p=it[1],d=it[2];return '<li><span class="n">'+esc(n)+(d?'<small>'+esc(d)+'</small>':'')+'</span><i class="dt"></i><b>'+(p!=null?'S/ '+p:'Consultar')+'</b><button class="add" type="button" data-n="'+esc(n)+'" data-p="'+(p==null?'':p)+'" aria-label="Agregar '+esc(n)+'">+</button></li>'}).join('')+'</ul></div>'}).join('');
+
+// animaciones de la carta: se activan al entrar en pantalla
+document.documentElement.classList.add('js');
+(function(){var h=$('#carta h2'),em=$('em',h),word=h.lastChild,t=word.textContent,k=0;
+ var w=document.createElement('span');w.className='wrapw';w.setAttribute('aria-label',t);
+ t.split('').forEach(function(c){var x=document.createElement('span');x.className='ch';x.setAttribute('aria-hidden','true');x.style.setProperty('--k',k++);x.textContent=c===' '?' ':c;w.appendChild(x)});
+ h.replaceChild(w,word);
+ document.querySelectorAll('.cat').forEach(function(c){c.querySelectorAll('li').forEach(function(li,i){li.style.setProperty('--i',i)})});
+ var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}})},{rootMargin:'0px 0px -12%'});
+ io2.observe($('#carta'));document.querySelectorAll('.cat').forEach(function(c){io2.observe(c)});
+})();
 
 // pedido (solo en memoria; WhatsApp se abre únicamente al tocar el botón)
 var cart={};
