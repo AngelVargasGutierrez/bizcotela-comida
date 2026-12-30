@@ -153,6 +153,43 @@ a{color:inherit}
 #sheet .go{display:block;text-align:center;text-decoration:none;font-weight:700;color:#fff;background:#1f7a46;border-radius:99px;padding:16px}
 #sheet small{display:block;margin:8px 0 0;font-size:12.5px;color:#6b6258}
 
+/* ubicación */
+.loc{position:relative;height:190vh;background:var(--cream)}
+.loc .stage{display:block}
+.loc .lt{position:absolute;left:clamp(16px,3vw,36px);top:15vh;font:800 clamp(3rem,7.6vw,8rem)/.82 var(--serif);letter-spacing:-.045em;text-transform:uppercase}
+.loc .lt em{display:block;font:400 clamp(1.3rem,2.6vw,2.4rem)/1 var(--script);letter-spacing:0;text-transform:none;color:var(--wine);margin-bottom:.4em}
+.loc .lt .wrapw{display:block;overflow:clip;padding-bottom:.06em}
+.loc .lt .ch{display:inline-block;will-change:transform}
+.map{position:absolute;right:3vw;top:13vh;width:min(56vw,900px);aspect-ratio:8/5;background:var(--green);border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);will-change:transform,opacity}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .st{stroke:rgba(246,239,224,.13);stroke-width:2;fill:none}
+.map .av{stroke:rgba(246,239,224,.3);stroke-width:5;fill:none}
+.map .rt{stroke:#E9C46A;stroke-width:5;stroke-linecap:round;stroke-dasharray:2 11;fill:none}
+.map .pin{transform-box:fill-box;transform-origin:50% 100%;will-change:transform}
+.map text{font:600 15px var(--sans);fill:var(--cream)}
+.map .lg{position:absolute;left:14px;bottom:10px;font-size:.7rem;color:rgba(246,239,224,.55)}
+.ph{position:absolute;margin:0;border-radius:6px;overflow:clip;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);will-change:transform,opacity;background:#222}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.a{left:34vw;bottom:9vh;width:13vw;aspect-ratio:534/807}
+.ph.b{left:48vw;bottom:5vh;width:11vw;aspect-ratio:534/807}
+.lcards{position:absolute;left:clamp(16px,3vw,36px);bottom:8vh;width:min(30vw,420px);display:grid;gap:14px}
+.lcard{border-top:2px solid var(--ink);padding-top:12px;will-change:transform,opacity}
+.lcard h4{font:600 .75rem/1 var(--sans);letter-spacing:.14em;opacity:.6;margin-bottom:6px}
+.lcard p{font:500 1.25rem/1.25 var(--serif)}
+.lcta{display:flex;gap:10px;flex-wrap:wrap;will-change:transform,opacity}
+.lcta a{font-weight:700;text-decoration:none;border-radius:99px;padding:13px 20px;border:2px solid var(--ink);font-size:.95rem}
+.lcta a.p{background:var(--ink);color:var(--cream)}
+@media (max-width:899px){
+ .loc{height:auto}
+ .loc .stage{position:relative;height:auto;overflow:visible;padding:15vh clamp(16px,3vw,36px) 10vh}
+ .loc .lt,.loc .lcards,.loc .map,.loc .ph{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto}
+ .loc .map{width:100%;margin:5vh 0 4vh}
+ .loc .ph{display:none}
+ .loc .lcards{width:100%;grid-template-columns:1fr 1fr}
+ .loc .lcta{grid-column:1/-1;margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){.loc{height:auto}.loc .stage{position:relative;height:auto;overflow:visible;padding:15vh clamp(16px,3vw,36px) 10vh}.loc .lt,.loc .lcards,.loc .map,.loc .ph{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto}.loc .map{width:100%;margin:5vh 0}.loc .ph{display:none}.loc .lcards{width:100%}}
+
 /* visita */
 .visit{background:var(--green);color:var(--cream);padding:18vh clamp(16px,3vw,36px) 10vh;position:relative;overflow:clip}
 .visit h2{font:800 clamp(3rem,13vw,13rem)/.85 var(--serif);letter-spacing:-.045em;text-transform:uppercase}
@@ -222,6 +259,33 @@ a{color:inherit}
 
 <section class="mrun" id="mrun" aria-label="Carta por categorías"><div class="mstage"><div class="rail2" id="rail2"><i class="mk"></i></div></div></section>
 
+<section class="scene loc" id="ubicacion" data-kind="loc">
+ <div class="stage">
+  <h2 class="lt" id="lt"><em>ven a vernos</em>Tacna</h2>
+  <div class="map" id="map">
+   <svg viewBox="0 0 800 500" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <g class="st"><path d="M0 70H800M0 150H800M0 235H800M0 320H800M0 410H800M90 0V500M190 0V500M300 0V500M410 0V500M520 0V500M630 0V500M730 0V500"/></g>
+    <path class="av" d="M0 330C150 300 250 250 400 250S650 170 800 120"/>
+    <path class="av" d="M300 0C320 150 340 330 330 500"/>
+    <path class="rt" id="route" d="M190 330C250 300 300 275 345 250S520 215 600 180"/>
+    <g class="pin" id="pinA"><path d="M190 330c-14-22-24-34-24-48a24 24 0 0 1 48 0c0 14-10 26-24 48z" fill="#E9C46A"/><circle cx="190" cy="282" r="9" fill="#10281B"/></g>
+    <text x="150" y="360">Los Álamos 1995</text>
+    <g class="pin" id="pinB"><path d="M600 180c-14-22-24-34-24-48a24 24 0 0 1 48 0c0 14-10 26-24 48z" fill="#B8344A"/><circle cx="600" cy="132" r="9" fill="#F6EFE0"/></g>
+    <text x="540" y="212">Av. San Martín 458</text>
+   </svg>
+   <span class="lg">Esquema ilustrativo, no está a escala.</span>
+  </div>
+  <figure class="ph a" id="pha"><img data-src="assets/hist/croissants.webp" decoding="async" alt="Croissants de La Bizcotela"></figure>
+  <figure class="ph b" id="phb"><img data-src="assets/hist/fiestas.webp" decoding="async" alt="Tortas de La Bizcotela"></figure>
+  <div class="lcards">
+   <div class="lcard"><h4>SEDE PRINCIPAL</h4><p>Los Álamos 1995, Tacna</p></div>
+   <div class="lcard"><h4>SEGUNDA SEDE</h4><p>Av. San Martín 458, Tacna</p></div>
+   <div class="lcard"><h4>HORARIO</h4><p>Todos los días, 8:00 a 23:00</p></div>
+   <div class="lcta"><a class="p" href="https://www.google.com/maps/search/?api=1&query=La%20Bizcotela%20Los%20%C3%81lamos%201995%20Tacna" target="_blank" rel="noopener">Cómo llegar</a><a href="https://www.instagram.com/labizcotela.oficial/" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+ </div>
+</section>
+
 <section class="visit" id="visita">
  <h2><em>te esperamos</em>Pasa por la barra</h2>
  <div class="info">
@@ -287,7 +351,7 @@ var rail=$('#rail');
 // carga anticipada de imágenes: cada bloque carga las suyas cuando está a 2 pantallas
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
  e.target.querySelectorAll('img[data-src]').forEach(function(im){im.src=im.dataset.src;im.removeAttribute('data-src')});io.unobserve(e.target)})},{rootMargin:'200% 0px'});
-scenes.forEach(function(s){io.observe(s)});io.observe($('#gal'));
+scenes.forEach(function(s){io.observe(s)});io.observe($('#gal'));io.observe($('#ubicacion'));
 
 // carta
 var MENU={
@@ -319,6 +383,9 @@ mkeys.forEach(function(k,i){var g=MENU[k],d=document.createElement('div');d.clas
  d.innerHTML='<div><h3><small>'+(i+1)+' de '+mkeys.length+'</small>'+k+'</h3>'+(g.note?'<div class="note">'+g.note+'</div>':'')+'</div><ul>'+g.items.map(function(it){var n=it[0],pr=it[1],ds=it[2];return '<li><span class="n">'+esc(n)+(ds?'<small>'+esc(ds)+'</small>':'')+'</span><i class="dt"></i><b>'+(pr!=null?'S/ '+pr:'Consultar')+'</b><button class="add" type="button" data-n="'+esc(n)+'" data-p="'+(pr==null?'':pr)+'" aria-label="Agregar '+esc(n)+'">+</button></li>'}).join('')+'</ul>';
  mstage.appendChild(d);mpanels.push({el:d,h:$('h3',d),lis:d.querySelectorAll('li')});
  var lb=document.createElement('span');lb.textContent=k.toUpperCase();lb.style.top=(mkeys.length>1?i/(mkeys.length-1)*100:0)+'%';$('#rail2').appendChild(lb)});
+var LT=$('#lt'),LCH=[],LC=[].slice.call(document.querySelectorAll('.lcard,.lcta')),MAP=$('#map'),ROUTE=$('#route'),PA=$('#pinA'),PB=$('#pinB'),PHA=$('#pha'),PHB=$('#phb');
+(function(){var wd=LT.lastChild,t=wd.textContent,w=document.createElement('span');w.className='wrapw';w.setAttribute('aria-label',t);
+ t.split('').forEach(function(c){var x=document.createElement('span');x.className='ch';x.setAttribute('aria-hidden','true');x.textContent=c;w.appendChild(x);LCH.push(x)});LT.replaceChild(w,wd)})();
 var rlabels=$('#rail2').querySelectorAll('span');
 var mq=matchMedia('(min-width:900px) and (min-height:540px) and (prefers-reduced-motion:no-preference)');
 
@@ -387,6 +454,21 @@ function frame(){
    P.h.style.transform='translateX('+(ae*14*W/100-be*8*W/100)+'px)';
    var inn=1-ae;P.lis.forEach(function(li,k){var rr=ease(clamp((inn-.25-k*.025)/.55,0,1)),side=k%2?-1:1;li.style.opacity=rr;li.style.transform='translateX('+(side*(1-rr)*22*W/100)+'px)'})})}
 
+ // ubicación
+ var lo=$('#ubicacion'),lr=lo.getBoundingClientRect(),lp=reduce?1:clamp((vh-lr.top)/(vh*1.25+0),0,1);
+ if(!reduce&&W>=900){
+  var lp2=clamp((-lr.top+.5*vh)/(lr.height-vh+.5*vh),0,1);
+  LCH.forEach(function(c,i){c.style.transform='translateY('+(1-ease(seg(lp2,i*.025,i*.025+.2)))*105+'%)'});
+  var me=ease(seg(lp2,.04,.34));MAP.style.opacity=me;MAP.style.transform='translateX('+(1-me)*18*W/100+'px)';
+  ROUTE.style.strokeDashoffset=(1-ease(seg(lp2,.3,.7)))*-0;
+  var ra=ease(seg(lp2,.22,.34)),rb=ease(seg(lp2,.62,.76));
+  PA.style.transform='translateY('+(-(1-ra)*60)+'px) scale('+ra+')';PB.style.transform='translateY('+(-(1-rb)*60)+'px) scale('+rb+')';PA.style.opacity=ra;PB.style.opacity=rb;
+  ROUTE.style.opacity=seg(lp2,.3,.34);ROUTE.style.clipPath='inset(0 '+(1-ease(seg(lp2,.34,.7)))*100+'% 0 0)';
+  var pe=ease(seg(lp2,.35,.65)),pf=ease(seg(lp2,.5,.8));
+  PHA.style.opacity=pe;PHA.style.transform='translate('+(-(1-pe)*30*W/100)+'px,0) rotate('+(-7+(1-pe)*-10)+'deg)';
+  PHB.style.opacity=pf;PHB.style.transform='translate('+(-(1-pf)*45*W/100)+'px,0) rotate('+(5+(1-pf)*8)+'deg)';
+  LC.forEach(function(c,i){var t=ease(seg(lp2,.4+i*.08,.65+i*.08));c.style.opacity=t;c.style.transform='translateX('+(-(1-t)*40*W/100)+'px)'});
+ }
  // tiras de texto
  var run=$('.run'),rr=run.getBoundingClientRect(),rp=clamp((vh-rr.top)/(vh+rr.height),0,1);
  if(!reduce){$('#r1').style.transform='translateX('+(-rp*40)+'vw)';$('#r2').style.transform='translateX('+(-60+rp*60)+'vw)'}
