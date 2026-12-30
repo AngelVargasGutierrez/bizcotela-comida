@@ -153,6 +153,21 @@ a{color:inherit}
 #sheet .go{display:block;text-align:center;text-decoration:none;font-weight:700;color:#fff;background:#1f7a46;border-radius:99px;padding:16px}
 #sheet small{display:block;margin:8px 0 0;font-size:12.5px;color:#6b6258}
 
+/* lugar: arco con fotos que crece al deslizar */
+.lugar{position:relative;height:230vh;background:var(--cream)}
+.lugar .stage{display:block;background:var(--cream)}
+.lw{position:absolute;left:0;white-space:nowrap;font:800 clamp(4rem,15.5vw,16rem)/.8 var(--serif);letter-spacing:-.05em;text-transform:uppercase;will-change:transform;color:var(--ink)}
+.lw.o{top:13vh}.lw.t{bottom:9vh;color:var(--wine)}
+.arch{position:absolute;left:50%;top:50%;width:min(44vw,62vh);height:84vh;margin-left:calc(min(44vw,62vh)/-2);margin-top:-42vh;border-radius:999px 999px 6px 6px;overflow:clip;will-change:clip-path,transform;background:#222}
+.arch .trk{position:absolute;inset:0 0 auto 0;will-change:transform}
+.arch .trk img{display:block;width:100%;height:84vh;object-fit:cover}
+.fl{position:absolute;left:50%;top:50%;width:clamp(70px,13vw,190px);height:auto;will-change:transform,opacity;filter:drop-shadow(0 14px 16px rgba(0,0,0,.28))}
+.lcap{position:absolute;left:clamp(16px,3vw,36px);bottom:6vh;max-width:26ch;font:500 1.15rem/1.3 var(--serif);will-change:transform,opacity;z-index:3}
+.lcap em{display:block;font:400 1.7rem/1 var(--script);color:var(--wine);margin-bottom:6px}
+.lcap2{left:auto;right:clamp(16px,3vw,36px);text-align:right}
+@media (max-width:700px){.arch{width:70vw;margin-left:-35vw;height:70vh;margin-top:-35vh}.arch .trk img{height:70vh}.lcap{font-size:.95rem;bottom:4vh}.lcap em{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){.lugar{height:auto}.lugar .stage{position:relative;height:auto;min-height:100svh;padding:12vh 16px}.lw,.fl{display:none}.arch{position:relative;left:auto;top:auto;margin:0 auto 6vh;clip-path:none!important}.arch .trk{position:relative}.arch .trk img:nth-child(n+2){display:none}.lcap{position:relative;max-width:none;left:auto;bottom:auto;right:auto;text-align:left;margin-bottom:12px}}
+
 /* ubicación */
 .loc{position:relative;height:190vh;background:var(--cream)}
 .loc .stage{display:block}
@@ -259,6 +274,26 @@ a{color:inherit}
 
 <section class="mrun" id="mrun" aria-label="Carta por categorías"><div class="mstage"><div class="rail2" id="rail2"><i class="mk"></i></div></div></section>
 
+<section class="scene lugar" id="lugar" data-kind="lugar">
+ <div class="stage">
+  <div class="lw o" id="lwo">Los Álamos</div>
+  <div class="lw t" id="lwt">1995 Tacna</div>
+  <img class="fl" data-src="assets/plat/mousse-mango-4.webp" alt="" aria-hidden="true">
+  <img class="fl" data-src="assets/plat/mousse-mango-0.webp" alt="" aria-hidden="true">
+  <img class="fl" data-src="assets/plat/charlotte-fresa-4.webp" alt="" aria-hidden="true">
+  <img class="fl" data-src="assets/plat/torta-chocolate-5.webp" alt="" aria-hidden="true">
+  <img class="fl" data-src="assets/plat/lemon-pie-0.webp" alt="" aria-hidden="true">
+  <img class="fl" data-src="assets/plat/pizza-pepperoni-4.webp" alt="" aria-hidden="true">
+  <div class="arch" id="arch"><div class="trk" id="trk">
+   <img data-src="assets/hist/croissant-rojo.webp" decoding="async" alt="Croissant relleno de La Bizcotela">
+   <img data-src="assets/hist/alfajores.webp" decoding="async" alt="Alfajores argentinos de La Bizcotela">
+   <img data-src="assets/hist/medias-lunas.webp" decoding="async" alt="Medias lunas con crema pastelera">
+  </div></div>
+  <div class="lcap" id="lc1"><em>sede principal</em>Calle Los Álamos 1995, Tacna</div>
+  <div class="lcap lcap2" id="lc2"><em>segunda sede</em>Av. San Martín 458, Tacna</div>
+ </div>
+</section>
+
 <section class="scene loc" id="ubicacion" data-kind="loc">
  <div class="stage">
   <h2 class="lt" id="lt"><em>ven a vernos</em>Tacna</h2>
@@ -351,7 +386,7 @@ var rail=$('#rail');
 // carga anticipada de imágenes: cada bloque carga las suyas cuando está a 2 pantallas
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
  e.target.querySelectorAll('img[data-src]').forEach(function(im){im.src=im.dataset.src;im.removeAttribute('data-src')});io.unobserve(e.target)})},{rootMargin:'200% 0px'});
-scenes.forEach(function(s){io.observe(s)});io.observe($('#gal'));io.observe($('#ubicacion'));
+scenes.forEach(function(s){io.observe(s)});io.observe($('#gal'));io.observe($('#ubicacion'));io.observe($('#lugar'));
 
 // carta
 var MENU={
@@ -383,6 +418,7 @@ mkeys.forEach(function(k,i){var g=MENU[k],d=document.createElement('div');d.clas
  d.innerHTML='<div><h3><small>'+(i+1)+' de '+mkeys.length+'</small>'+k+'</h3>'+(g.note?'<div class="note">'+g.note+'</div>':'')+'</div><ul>'+g.items.map(function(it){var n=it[0],pr=it[1],ds=it[2];return '<li><span class="n">'+esc(n)+(ds?'<small>'+esc(ds)+'</small>':'')+'</span><i class="dt"></i><b>'+(pr!=null?'S/ '+pr:'Consultar')+'</b><button class="add" type="button" data-n="'+esc(n)+'" data-p="'+(pr==null?'':pr)+'" aria-label="Agregar '+esc(n)+'">+</button></li>'}).join('')+'</ul>';
  mstage.appendChild(d);mpanels.push({el:d,h:$('h3',d),lis:d.querySelectorAll('li')});
  var lb=document.createElement('span');lb.textContent=k.toUpperCase();lb.style.top=(mkeys.length>1?i/(mkeys.length-1)*100:0)+'%';$('#rail2').appendChild(lb)});
+var LUG=$('#lugar'),ARCH=$('#arch'),TRK=$('#trk'),LWO=$('#lwo'),LWT=$('#lwt'),LC1=$('#lc1'),LC2=$('#lc2'),FL=[].slice.call(LUG.querySelectorAll('.fl')),FP=[[-34,-30,-20],[36,-26,25],[-40,16,-40],[41,22,35],[-22,38,15],[24,40,-25]];
 var LT=$('#lt'),LCH=[],LC=[].slice.call(document.querySelectorAll('.lcard,.lcta')),MAP=$('#map'),ROUTE=$('#route'),PA=$('#pinA'),PB=$('#pinB'),PHA=$('#pha'),PHB=$('#phb');
 (function(){var wd=LT.lastChild,t=wd.textContent,w=document.createElement('span');w.className='wrapw';w.setAttribute('aria-label',t);
  t.split('').forEach(function(c){var x=document.createElement('span');x.className='ch';x.setAttribute('aria-hidden','true');x.textContent=c;w.appendChild(x);LCH.push(x)});LT.replaceChild(w,wd)})();
@@ -454,6 +490,18 @@ function frame(){
    P.h.style.transform='translateX('+(ae*14*W/100-be*8*W/100)+'px)';
    var inn=1-ae;P.lis.forEach(function(li,k){var rr=ease(clamp((inn-.25-k*.025)/.55,0,1)),side=k%2?-1:1;li.style.opacity=rr;li.style.transform='translateX('+(side*(1-rr)*22*W/100)+'px)'})})}
 
+ // lugar: arco que crece, texto que se cruza, adornos por los lados
+ var gr2=LUG.getBoundingClientRect(),gq=reduce?1:clamp((-gr2.top+.5*vh)/(gr2.height-vh+.5*vh),0,1);
+ if(!reduce&&gr2.bottom>-50&&gr2.top<vh+50){
+  var ge=ease(seg(gq,.02,.42)),ix=(1-ge)*36,iy=(1-ge)*30;
+  ARCH.style.clipPath='inset('+iy+'% '+ix+'% '+iy*.4+'% '+ix+'% round 999px 999px 6px 6px)';
+  var th=ARCH.offsetHeight,tp=ease(seg(gq,.38,.92));TRK.style.transform='translateY('+(-tp*2*th)+'px)';
+  LWO.style.transform='translateX('+((-3+gq*7)*W/100)+'px)';LWT.style.transform='translateX('+((8-gq*9)*W/100)+'px)';
+  FL.forEach(function(f,k){var q=FP[k],t=ease(seg(gq,.1+k*.04,.5+k*.03)),sx=W<700?.7:1;
+   f.style.opacity=t;f.style.transform='translate(-50%,-50%) translate('+(q[0]*sx*W/100*t)+'px,'+(q[1]*vh/100*t+Math.sin(gq*6+k)*8)+'px) scale('+(.4+.6*t)+') rotate('+(q[2]*t+gq*20*(k%2?1:-1))+'deg)'});
+  var c1=ease(seg(gq,.5,.7)),c2=ease(seg(gq,.7,.9));
+  LC1.style.opacity=c1;LC1.style.transform='translateX('+(-(1-c1)*30*W/100)+'px)';LC2.style.opacity=c2;LC2.style.transform='translateX('+((1-c2)*30*W/100)+'px)';
+ }
  // ubicación
  var lo=$('#ubicacion'),lr=lo.getBoundingClientRect(),lp=reduce?1:clamp((vh-lr.top)/(vh*1.25+0),0,1);
  if(!reduce&&W>=900){
