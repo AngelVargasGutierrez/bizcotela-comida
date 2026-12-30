@@ -285,9 +285,10 @@ a{color:inherit}
   <img class="fl" data-src="assets/plat/lemon-pie-0.webp" alt="" aria-hidden="true">
   <img class="fl" data-src="assets/plat/pizza-pepperoni-4.webp" alt="" aria-hidden="true">
   <div class="arch" id="arch"><div class="trk" id="trk">
-   <img data-src="assets/hist/croissant-rojo.webp" decoding="async" alt="Croissant relleno de La Bizcotela">
-   <img data-src="assets/hist/alfajores.webp" decoding="async" alt="Alfajores argentinos de La Bizcotela">
-   <img data-src="assets/hist/medias-lunas.webp" decoding="async" alt="Medias lunas con crema pastelera">
+   <img data-src="assets/hist/arch-frambuesa.webp" decoding="async" alt="Croissant de frambuesa de La Bizcotela">
+   <img data-src="assets/hist/arch-galletones.webp" decoding="async" alt="Galletones de La Bizcotela">
+   <img data-src="assets/hist/arch-redvelvet.webp" decoding="async" alt="Torta red velvet de La Bizcotela">
+   <img data-src="assets/hist/arch-tartaletas.webp" decoding="async" alt="Tartaletas y San Honoré de La Bizcotela">
   </div></div>
   <div class="lcap" id="lc1"><em>sede principal</em>Calle Los Álamos 1995, Tacna</div>
   <div class="lcap lcap2" id="lc2"><em>segunda sede</em>Av. San Martín 458, Tacna</div>
@@ -495,7 +496,7 @@ function frame(){
  if(!reduce&&gr2.bottom>-50&&gr2.top<vh+50){
   var ge=ease(seg(gq,.02,.42)),ix=(1-ge)*36,iy=(1-ge)*30;
   ARCH.style.clipPath='inset('+iy+'% '+ix+'% '+iy*.4+'% '+ix+'% round 999px 999px 6px 6px)';
-  var th=ARCH.offsetHeight,tp=ease(seg(gq,.38,.92));TRK.style.transform='translateY('+(-tp*2*th)+'px)';
+  var th=ARCH.offsetHeight,tp=ease(seg(gq,.38,.92));TRK.style.transform='translateY('+(-tp*(TRK.children.length-1)*th)+'px)';
   LWO.style.transform='translateX('+((-3+gq*7)*W/100)+'px)';LWT.style.transform='translateX('+((8-gq*9)*W/100)+'px)';
   FL.forEach(function(f,k){var q=FP[k],t=ease(seg(gq,.1+k*.04,.5+k*.03)),sx=W<700?.7:1;
    f.style.opacity=t;f.style.transform='translate(-50%,-50%) translate('+(q[0]*sx*W/100*t)+'px,'+(q[1]*vh/100*t+Math.sin(gq*6+k)*8)+'px) scale('+(.4+.6*t)+') rotate('+(q[2]*t+gq*20*(k%2?1:-1))+'deg)'});
