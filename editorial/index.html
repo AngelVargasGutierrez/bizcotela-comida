@@ -7,6 +7,7 @@
 <meta name="description" content="Panadería, postres y sánguches de La Bizcotela, Tacna. Propuesta de diseño web de Vitruvio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/plat/croissant-pistacho.webp" type="image/webp">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600..900&family=Figtree:wght@400..700&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#F6EFE0;--green:#10281B;--ink:#1A1410;--wine:#7A1E2E;--serif:'Bodoni Moda',Georgia,serif;--sans:'Figtree',system-ui,sans-serif;--script:'Yellowtail',cursive}
@@ -24,14 +25,14 @@ a{color:inherit}
 .bar a{font:600 .85rem/1 var(--sans);text-decoration:none;border:1.5px solid currentColor;border-radius:99px;padding:10px 16px}
 
 /* escena base: alta, con un escenario fijo */
-.scene{position:relative;height:260vh}
+.scene{position:relative;height:185vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:grid;place-items:center}
 .word{position:absolute;left:50%;top:46%;white-space:nowrap;font:800 12vw/.8 var(--serif);letter-spacing:-.045em;text-transform:uppercase;will-change:transform,opacity;pointer-events:none}
 .plate{position:absolute;left:50%;top:52%;width:min(74vw,880px,72vh*1.45);height:auto;will-change:transform;filter:drop-shadow(0 28px 30px rgba(0,0,0,.28))}
 .ing{position:absolute;left:50%;top:52%;width:clamp(64px,14vw,170px);height:auto;will-change:transform,opacity;filter:drop-shadow(0 12px 14px rgba(0,0,0,.25))}
 
 /* hero */
-.hero{background:var(--green);color:var(--cream);height:230vh}
+.hero{background:var(--green);color:var(--cream);height:150vh}
 .hero .word{font-size:15vw;top:40%;color:var(--cream)}
 .hero .plate{width:min(62vw,760px,60vh*1.45)}
 .hero .tag{position:absolute;left:clamp(16px,3vw,36px);bottom:clamp(20px,5vh,48px);max-width:30ch;font-size:1rem;line-height:1.5;opacity:.9}
@@ -48,11 +49,11 @@ a{color:inherit}
 .cap small{display:block;font:600 .8rem/1 var(--sans);letter-spacing:.12em;margin-bottom:10px;opacity:.8}
 .cap ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;max-width:46ch}
 .cap li{font-size:.9rem;border:1.5px solid currentColor;border-radius:99px;padding:5px 12px}
-.cap a.btn{font-weight:700;text-decoration:none;background:currentColor;border-radius:99px;padding:13px 20px;font-size:.95rem}
-.cap a.btn span{color:var(--c)}
+.cap .btn{font:700 .95rem var(--sans);cursor:pointer;border:0;color:inherit;background:currentColor;border-radius:99px;padding:13px 20px;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.cap .btn:active{transform:scale(.97)}
+.cap .btn span{color:var(--c)}
 .scene.dark .stage{color:var(--cream)}
 .scene.light .stage{color:#1b1608}
-.scene.dark .btn span{color:var(--c)}
 .scene .count{position:absolute;top:70px;left:clamp(16px,3vw,36px);font:600 .8rem/1 var(--sans);letter-spacing:.12em}
 
 /* tira de texto gigante */
@@ -70,6 +71,43 @@ a{color:inherit}
 .rail figure:nth-child(even){margin-top:-6vh}
 .rail img{width:100%;height:100%;object-fit:cover}
 .gal .note{position:absolute;right:clamp(16px,3vw,36px);top:96px;font-size:.8rem;opacity:.6;text-align:right;max-width:24ch}
+
+/* carta */
+.carta{background:var(--cream);padding:16vh clamp(16px,3vw,36px) 12vh}
+.carta h2{font:800 clamp(3.2rem,14vw,14rem)/.85 var(--serif);letter-spacing:-.045em;text-transform:uppercase}
+.carta h2 em{font:400 .36em/1 var(--script);text-transform:none;letter-spacing:0;color:var(--wine);display:block;margin-bottom:.35em}
+.carta .lead{margin:3vh 0 7vh;font-size:1rem;max-width:52ch;line-height:1.55;opacity:.75}
+.cols{columns:2 460px;column-gap:clamp(28px,5vw,72px)}
+.cat{break-inside:avoid;margin-bottom:44px}
+.cat h3{font:700 clamp(1.6rem,3vw,2.3rem)/1 var(--serif);font-style:italic;color:var(--wine);letter-spacing:-.02em;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.cat .note{font-size:.85rem;opacity:.65;margin-top:8px}
+.cat ul{list-style:none}
+.cat li{display:flex;align-items:baseline;gap:10px;padding:11px 0}
+.cat .n{font-weight:600;font-size:1.02rem}
+.cat .n small{display:block;font-weight:400;font-size:.82rem;opacity:.65;margin-top:2px;max-width:34ch}
+.cat .dt{flex:1;border-bottom:2px dotted rgba(26,20,16,.3);transform:translateY(-4px);min-width:16px}
+.cat b{font:700 1.05rem var(--serif);white-space:nowrap}
+.cat .add{flex:none;align-self:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--green);background:transparent;color:var(--green);font:600 1.2rem/1 var(--sans);cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background .16s,color .16s}
+.cat .add:active{transform:scale(.92)}
+@media (hover:hover) and (pointer:fine){.cat .add:hover{background:var(--green);color:var(--cream)}}
+
+/* pedido */
+#cb{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:70;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 22px;border-radius:99px;background:var(--green);color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.23,1,.32,1);font:600 16px var(--sans);white-space:nowrap}
+#cb.show{transform:translate(-50%,0)}
+#cb button{border:0;border-radius:99px;padding:11px 20px;font:700 15px var(--sans);background:var(--cream);color:var(--green);cursor:pointer}
+#sheet{position:fixed;inset:0;z-index:80;background:rgba(10,14,10,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#sheet.on{opacity:1;visibility:visible}
+#sheet .p{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--cream);color:var(--ink);padding:26px 24px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s cubic-bezier(.23,1,.32,1)}
+#sheet.on .p{transform:none}
+#sheet h3{font:700 30px var(--serif);margin-bottom:6px}
+#sheet ul{list-style:none;flex:1;overflow:auto;margin:14px 0}
+#sheet li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid rgba(26,20,16,.15);font:600 16px var(--sans)}
+#sheet .q{display:flex;align-items:center;gap:8px}
+#sheet .q button{width:32px;height:32px;border-radius:50%;border:2px solid var(--green);background:transparent;color:var(--green);font-size:18px;line-height:1;cursor:pointer}
+#sheet .tot{display:flex;justify-content:space-between;font:700 22px var(--serif);margin-bottom:10px}
+#sheet .x{position:absolute;right:18px;top:14px;border:0;background:none;font-size:26px;color:#6b6258;cursor:pointer}
+#sheet .go{display:block;text-align:center;text-decoration:none;font-weight:700;color:#fff;background:#1f7a46;border-radius:99px;padding:16px}
+#sheet small{display:block;margin:8px 0 0;font-size:12.5px;color:#6b6258}
 
 /* visita */
 .visit{background:var(--green);color:var(--cream);padding:18vh clamp(16px,3vw,36px) 10vh;position:relative;overflow:clip}
@@ -91,6 +129,7 @@ a{color:inherit}
  .scene .count{top:62px}
 }
 @media (prefers-reduced-motion:reduce){
+ #sheet,#sheet .p,#cb{transition:none}
  .scene,.hero,.gal{height:auto}
  .stage{position:relative;height:auto;min-height:100svh}
  .hero .word span{animation:none;transform:none;opacity:1}
@@ -100,7 +139,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
-<header class="bar"><b>La Bizcotela</b><a href="https://wa.me/51958166226?text=Hola%20La%20Bizcotela%2C%20quisiera%20hacer%20un%20pedido" rel="noopener">Pedir por WhatsApp</a></header>
+<header class="bar"><b>La Bizcotela</b><a href="#carta">Hacer pedido</a></header>
 
 <main>
 <section class="scene hero" id="hero" data-kind="hero">
@@ -128,6 +167,12 @@ a{color:inherit}
  </div>
 </section>
 
+<section class="carta" id="carta">
+ <h2><em>lo que sale de la cocina</em>La carta</h2>
+ <p class="lead">Precios de referencia en soles. Toca + para armar tu pedido y envíalo por WhatsApp.</p>
+ <div class="cols" id="cols"></div>
+</section>
+
 <section class="visit" id="visita">
  <h2><em>te esperamos</em>Pasa por la barra</h2>
  <div class="info">
@@ -137,24 +182,26 @@ a{color:inherit}
   <div><h4>SIGUE LA COCINA</h4><p>@labizcotela.oficial</p></div>
  </div>
  <div class="cta">
-  <a class="p" href="https://wa.me/51958166226?text=Hola%20La%20Bizcotela%2C%20quisiera%20hacer%20un%20pedido" rel="noopener">Pedir por WhatsApp</a>
+  <a class="p" href="#carta">Armar mi pedido</a>
   <a href="https://www.google.com/maps/search/?api=1&query=La%20Bizcotela%20Los%20%C3%81lamos%201995%20Tacna" rel="noopener" target="_blank">Cómo llegar</a>
   <a href="https://www.instagram.com/labizcotela.oficial/" rel="noopener" target="_blank">Instagram</a>
  </div>
  <p class="legal">Propuesta de diseño web creada por Vitruvio. No es el sitio oficial de La Bizcotela ni ha sido aprobada por el negocio. Fotos y marca pertenecen a sus dueños.</p>
 </section>
 </main>
+<div id="cb" role="status"><span id="cbt"></span><button id="cbo" type="button">Ver pedido</button></div>
+<div id="sheet" role="dialog" aria-label="Mi pedido"><div class="p"><button class="x" id="cx" type="button" aria-label="Cerrar">✕</button><h3>Mi pedido</h3><small>Se envía por WhatsApp al local. Si actualizas la página, el pedido empieza de cero.</small><ul id="cl"></ul><div class="tot"><span>Total de referencia</span><span>S/ <span id="ctt">0</span></span></div><a class="go" id="cw" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a><small>Se abre WhatsApp con el mensaje listo; tú decides si lo envías. Los ítems "Consultar" no suman al total.</small></div></div>
 
 <script>
 (function(){
 'use strict';
 var D=[
-['mousse-mango','Mousse de mango','MANGO','#F59E0B','Postres','light',['Mango entero','Trozos de mango','Brownie','Crema chantilly','Menta','Virutas de chocolate']],
-['croissant-pistacho','Croissant de pistacho','PISTACHO','#65A30D','Panadería','light',['Pistacho','Pistacho molido','Hojaldre','Crema','Mantequilla','Malvaviscos']],
-['charlotte-fresa','Charlotte de fresa','FRESA','#DB2777','Postres','dark',['Fresa','Fresa partida','Menta','Soletilla','Pétalo comestible','Crema']],
-['torta-chocolate','Torta de chocolate','CHOCOLATE','#3F2318','Postres','dark',['Chocolate oscuro','Cacao','Crema','Azúcar','Huevos','Fresas']],
-['pizza-pepperoni','Pizza pepperoni','PIZZA','#DC2626','Sánguches y pizza','dark',['Masa madre','Mozzarella','Pepperoni','Salsa de tomate','Tomate y albahaca','Orégano']],
-['lemon-pie','Pie de limón merengado','LEMON PIE','#FACC15','Postres','light',['Limones','Merengue','Huevos','Mantequilla','Azúcar','Crema de limón']]
+['mousse-mango','Mousse de mango','MANGO','#F59E0B','Postres','light',9,['Mango entero','Trozos de mango','Brownie','Crema chantilly','Menta','Virutas de chocolate']],
+['croissant-pistacho','Croissant de pistacho','PISTACHO','#65A30D','Panadería','light',10,['Pistacho','Pistacho molido','Hojaldre','Crema','Mantequilla','Malvaviscos']],
+['charlotte-fresa','Charlotte de fresa','FRESA','#DB2777','Postres','dark',null,['Fresa','Fresa partida','Menta','Soletilla','Pétalo comestible','Crema']],
+['torta-chocolate','Torta de chocolate','CHOCOLATE','#3F2318','Postres','dark',15,['Chocolate oscuro','Cacao','Crema','Azúcar','Huevos','Fresas']],
+['pizza-pepperoni','Pizza pepperoni','PIZZA','#DC2626','Sánguches y pizza','dark',46,['Masa madre','Mozzarella','Pepperoni','Salsa de tomate','Tomate y albahaca','Orégano']],
+['lemon-pie','Pie de limón merengado','LEMON PIE','#FACC15','Postres','light',null,['Limones','Merengue','Huevos','Mantequilla','Azúcar','Crema de limón']]
 ];
 // destinos de los ingredientes (en % del ancho/alto de pantalla, desde el centro)
 var POS=[[-36,-30,-25],[38,-27,20],[-45,2,-60],[45,6,50],[-31,24,15],[33,26,-30]];
@@ -169,23 +216,59 @@ var hw=$('#hero .word');
 'BIZCOTELA'.split('').forEach(function(ch,i){var s=document.createElement('span');s.textContent=ch;s.style.animationDelay=(.15+i*.05)+'s';hw.appendChild(s)});
 
 // escenas de platos
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var host=$('#scenes'),scenes=[];
 D.forEach(function(d,i){
  var s=document.createElement('section');s.className='scene '+d[5];s.dataset.kind='dish';s.style.setProperty('--c',d[3]);s.style.setProperty('--prev',i?D[i-1][3]:'#10281B');
- var msg=encodeURIComponent('Hola La Bizcotela, quisiera pedir: '+d[1]);
  s.innerHTML='<div class="stage"><div class="disc"></div><div class="count">'+(i+1)+' de '+D.length+'</div>'+
   '<div class="word">'+d[2]+'</div>'+
-  d[6].map(function(n,k){return '<img class="ing" loading="lazy" src="assets/plat/'+d[0]+'-'+k+'.webp" alt="'+n+'">'}).join('')+
-  '<img class="plate" loading="lazy" src="assets/plat/'+d[0]+'.webp" alt="'+d[1]+'">'+
-  '<div class="cap"><div><small>'+d[4].toUpperCase()+'</small><h2>'+d[1]+'</h2></div><ul>'+d[6].map(function(n){return '<li>'+n+'</li>'}).join('')+'</ul>'+
-  '<a class="btn" href="https://wa.me/51958166226?text='+msg+'" rel="noopener"><span>Pedirlo</span></a></div></div>';
+  d[7].map(function(n,k){return '<img class="ing" decoding="async" data-src="assets/plat/'+d[0]+'-'+k+'.webp" alt="'+n+'">'}).join('')+
+  '<img class="plate" decoding="async" data-src="assets/plat/'+d[0]+'.webp" alt="'+d[1]+'">'+
+  '<div class="cap"><div><small>'+d[4].toUpperCase()+'</small><h2>'+d[1]+'</h2></div><ul>'+d[7].map(function(n){return '<li>'+n+'</li>'}).join('')+'</ul>'+
+  '<button class="btn" type="button" data-n="'+esc(d[1])+'" data-p="'+(d[6]==null?'':d[6])+'"><span>Agregar al pedido</span></button></div></div>';
  host.appendChild(s);scenes.push(s);
 });
 
 // galería
 var rail=$('#rail');
 ['croissant-pistacho','mousse-mango','charlotte','croissants','torta-pera','pizza-peperoni','brioche','alfajores','tronco-lucuma','hogaza','galletones','queque','medias-lunas','escalopin','lomo-guacamolero','pizza-tropical','croissant-rojo','fiestas'].forEach(function(n){
- var f=document.createElement('figure'),im=new Image();im.loading='lazy';im.src='assets/hist/'+n+'.jpg';im.alt='Foto de La Bizcotela';f.appendChild(im);rail.appendChild(f)});
+ var f=document.createElement('figure'),im=new Image();im.decoding='async';im.dataset.src='assets/hist/'+n+'.webp';im.alt='Foto de La Bizcotela';f.appendChild(im);rail.appendChild(f)});
+
+
+// carga anticipada de imágenes: cada bloque carga las suyas cuando está a 2 pantallas
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+ e.target.querySelectorAll('img[data-src]').forEach(function(im){im.src=im.dataset.src;im.removeAttribute('data-src')});io.unobserve(e.target)})},{rootMargin:'200% 0px'});
+scenes.forEach(function(s){io.observe(s)});io.observe($('#gal'));
+
+// carta
+var MENU={
+ 'Pizzas':{note:'Masa madre',items:[['Americana',35],['Vegetariana',37],['Margarita',36],['Hawaiana',39],['Tropical',41],['Diabla',42],['Quatro Quesos',43],['Argentina',46],['Peperoni',46],['Lomo Saltado',49],['Bizcotela',52,'La de la casa'],['Carnívora',53],['La Brava',58],['La Glotona',60]]},
+ 'Spring rolls y pan':{items:[['Spring rolls Capresse (6 un.)',23],['Spring rolls Mixto (6 un.)',25],['Spring rolls Lomo (6 un.)',27],['Pan al ajo',13,'Amor sin beso… pizza sin queso']]},
+ 'Postres':{items:[['Cheesecake',15,'Horneado, de maracuyá'],['Supreme',14,'Manzana y limón · maracumango'],['Ópera',14,'Clásica o de fresa'],['San Honoré',14],['Tartaleta',14,'Fresa, limón, mango, pavlova o frutos de estación'],['Mousse',9,'Mango, princesa o mocaccino'],['Éclair',7,'Avellanas, caramelo o chocolate'],['Brownie',8],['Alfajor argentino',5],['Profiteroles',4.5],['Media luna',3,'Clásica, manjar o crema pastelera'],['Roll de canela',4],['Box de macarons',16],['Porción de torta',15]]},
+ 'Croissants':{items:[['Croissant',10,'Limón, pistacho, manzana o chocolate'],['Croissant mixto',null],['Croissant de pollo',null],['Croissant pollo con palta',null]]},
+ 'Sánguches':{note:'Pan de masa madre',items:[['Baguettino',null,'Ave César, Caprese, Lechón al horno, Pollo charra, Butifarra, Churrasco, Lomo guacamolero y más'],['Miga',null,'Mixto completo, triple vegetariano, triple Bizcotela, triple pollo palta'],['Hamburguesa',null,'Clásica, Hawaiana, Americana, Doble o Royalty']]},
+ 'Salchipapas':{items:[['La de siempre',20],['Especial',29],['Anticuchera',35]]},
+ 'Bebidas y helados':{items:[['Milkshake',16,'Oreo, mango, fresa, ópera, vainilla, chocolate o lúcuma'],['Helado de tres bolas',null],['Banana split',null],['Copa de helado',null],['Café, americano y caramel latte',null,'Consulta precios en la tienda']]}
+};
+$('#cols').innerHTML=Object.keys(MENU).map(function(k){var g=MENU[k];return '<div class="cat"><h3>'+k+'</h3>'+(g.note?'<div class="note">'+g.note+'</div>':'')+'<ul>'+g.items.map(function(it){var n=it[0],p=it[1],d=it[2];return '<li><span class="n">'+esc(n)+(d?'<small>'+esc(d)+'</small>':'')+'</span><i class="dt"></i><b>'+(p!=null?'S/ '+p:'Consultar')+'</b><button class="add" type="button" data-n="'+esc(n)+'" data-p="'+(p==null?'':p)+'" aria-label="Agregar '+esc(n)+'">+</button></li>'}).join('')+'</ul></div>'}).join('');
+
+// pedido (solo en memoria; WhatsApp se abre únicamente al tocar el botón)
+var cart={};
+function upd(){var it=Object.keys(cart).map(function(k){return cart[k]}).filter(function(i){return i.q>0}),n=it.reduce(function(a,i){return a+i.q},0),t=it.reduce(function(a,i){return a+(i.p||0)*i.q},0);
+ var tt=t%1?t.toFixed(2):t;
+ $('#cbt').textContent=n+(n===1?' producto':' productos')+(t?' · S/ '+tt:'');$('#cb').classList.toggle('show',n>0);$('#ctt').textContent=tt;
+ $('#cl').innerHTML=it.length?it.map(function(i){return '<li><span>'+esc(i.n)+'</span><span class="q"><button data-n="'+esc(i.n)+'" data-d="-1" aria-label="Quitar uno">−</button>'+i.q+'<button data-n="'+esc(i.n)+'" data-d="1" aria-label="Agregar uno">+</button></span></li>'}).join(''):'<li>Aún no agregas nada.</li>';
+ var lines=it.map(function(i){return '• '+i.q+' × '+i.n+(i.p!=null?' (S/ '+i.p+')':'')}).join('\n');
+ $('#cw').href='https://wa.me/51958166226?text='+encodeURIComponent('Hola La Bizcotela, quiero hacer este pedido:\n'+lines+(t?'\nTotal de referencia: S/ '+tt:'')+'\n¿Me confirman disponibilidad?');
+ if(!n)$('#sheet').classList.remove('on')}
+function add(n,p){cart[n]=cart[n]||{n:n,p:p,q:0};cart[n].q++;upd();$('#cb').animate([{transform:'translate(-50%,0) scale(1)'},{transform:'translate(-50%,0) scale(1.06)'},{transform:'translate(-50%,0) scale(1)'}],{duration:260})}
+document.addEventListener('click',function(e){var b=e.target.closest('.add,.cap .btn');if(b)add(b.dataset.n,b.dataset.p===''?null:+b.dataset.p)});
+$('#cl').onclick=function(e){var b=e.target.closest('button[data-n]');if(!b)return;var i=cart[b.dataset.n];if(i){i.q=Math.max(0,i.q+ +b.dataset.d);upd()}};
+$('#cbo').onclick=function(){$('#sheet').classList.add('on')};$('#cx').onclick=function(){$('#sheet').classList.remove('on')};
+$('#sheet').onclick=function(e){if(e.target.id==='sheet')e.target.classList.remove('on')};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('#sheet').classList.remove('on')});
+upd();
+
 
 var W=innerWidth,H=innerHeight;
 function fitWords(){W=innerWidth;H=innerHeight;
