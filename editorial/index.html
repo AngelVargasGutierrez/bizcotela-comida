@@ -176,7 +176,8 @@ a{color:inherit}
 .loc .lt .wrapw{display:block;overflow:clip;padding-bottom:.06em}
 .loc .lt .ch{display:inline-block;will-change:transform}
 .map{position:absolute;right:3vw;top:13vh;width:min(56vw,900px);aspect-ratio:8/5;background:var(--green);border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);will-change:transform,opacity}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mtabs{position:absolute;right:12px;top:12px;display:flex;gap:6px;z-index:2}.mtabs button{font:600 .85rem var(--sans);padding:9px 14px;border-radius:99px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);cursor:pointer}.mtabs button.on{background:var(--ink);color:var(--cream)}
 .map .st{stroke:rgba(246,239,224,.13);stroke-width:2;fill:none}
 .map .av{stroke:rgba(246,239,224,.3);stroke-width:5;fill:none}
 .map .rt{stroke:#E9C46A;stroke-width:5;stroke-linecap:round;stroke-dasharray:2 11;fill:none}
@@ -299,17 +300,8 @@ a{color:inherit}
  <div class="stage">
   <h2 class="lt" id="lt"><em>ven a vernos</em>Tacna</h2>
   <div class="map" id="map">
-   <svg viewBox="0 0 800 500" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-    <g class="st"><path d="M0 70H800M0 150H800M0 235H800M0 320H800M0 410H800M90 0V500M190 0V500M300 0V500M410 0V500M520 0V500M630 0V500M730 0V500"/></g>
-    <path class="av" d="M0 330C150 300 250 250 400 250S650 170 800 120"/>
-    <path class="av" d="M300 0C320 150 340 330 330 500"/>
-    <path class="rt" id="route" d="M190 330C250 300 300 275 345 250S520 215 600 180"/>
-    <g class="pin" id="pinA"><path d="M190 330c-14-22-24-34-24-48a24 24 0 0 1 48 0c0 14-10 26-24 48z" fill="#E9C46A"/><circle cx="190" cy="282" r="9" fill="#10281B"/></g>
-    <text x="150" y="360">Los Álamos 1995</text>
-    <g class="pin" id="pinB"><path d="M600 180c-14-22-24-34-24-48a24 24 0 0 1 48 0c0 14-10 26-24 48z" fill="#B8344A"/><circle cx="600" cy="132" r="9" fill="#F6EFE0"/></g>
-    <text x="540" y="212">Av. San Martín 458</text>
-   </svg>
-   <span class="lg">Esquema ilustrativo, no está a escala.</span>
+   <iframe id="gmap" title="Mapa de La Bizcotela en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen data-src-0="https://www.google.com/maps?q=La%20Bizcotela%20Calle%20Los%20%C3%81lamos%201995%20Tacna&hl=es&z=17&output=embed" data-src-1="https://www.google.com/maps?q=La%20Bizcotela%20Av.%20San%20Mart%C3%ADn%20458%20Tacna&hl=es&z=17&output=embed"></iframe>
+   <div class="mtabs" role="group" aria-label="Elegir sede"><button type="button" class="on" data-i="0">Los Álamos 1995</button><button type="button" data-i="1">San Martín 458</button></div>
   </div>
   <figure class="ph a" id="pha"><img data-src="assets/hist/croissants.webp" decoding="async" alt="Croissants de La Bizcotela"></figure>
   <figure class="ph b" id="phb"><img data-src="assets/hist/fiestas.webp" decoding="async" alt="Tortas de La Bizcotela"></figure>
@@ -420,9 +412,12 @@ mkeys.forEach(function(k,i){var g=MENU[k],d=document.createElement('div');d.clas
  mstage.appendChild(d);mpanels.push({el:d,h:$('h3',d),lis:d.querySelectorAll('li')});
  var lb=document.createElement('span');lb.textContent=k.toUpperCase();lb.style.top=(mkeys.length>1?i/(mkeys.length-1)*100:0)+'%';$('#rail2').appendChild(lb)});
 var LUG=$('#lugar'),ARCH=$('#arch'),TRK=$('#trk'),LWO=$('#lwo'),LWT=$('#lwt'),LC1=$('#lc1'),LC2=$('#lc2'),FL=[].slice.call(LUG.querySelectorAll('.fl')),FP=[[-34,-30,-20],[36,-26,25],[-40,16,-40],[41,22,35],[-22,38,15],[24,40,-25]];
-var LT=$('#lt'),LCH=[],LC=[].slice.call(document.querySelectorAll('.lcard,.lcta')),MAP=$('#map'),ROUTE=$('#route'),PA=$('#pinA'),PB=$('#pinB'),PHA=$('#pha'),PHB=$('#phb');
+var LT=$('#lt'),LCH=[],LC=[].slice.call(document.querySelectorAll('.lcard,.lcta')),MAP=$('#map'),PHA=$('#pha'),PHB=$('#phb');
 (function(){var wd=LT.lastChild,t=wd.textContent,w=document.createElement('span');w.className='wrapw';w.setAttribute('aria-label',t);
  t.split('').forEach(function(c){var x=document.createElement('span');x.className='ch';x.setAttribute('aria-hidden','true');x.textContent=c;w.appendChild(x);LCH.push(x)});LT.replaceChild(w,wd)})();
+var GM=$('#gmap');function gload(i){GM.src=GM.getAttribute('data-src-'+i);[].forEach.call(document.querySelectorAll('.mtabs button'),function(b){b.classList.toggle('on',b.dataset.i==i)})}
+document.querySelector('.mtabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)gload(b.dataset.i)});
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting){gload(0);o.disconnect()}},{rootMargin:'100% 0px'}).observe($('#ubicacion'));
 var rlabels=$('#rail2').querySelectorAll('span');
 var mq=matchMedia('(min-width:900px) and (min-height:540px) and (prefers-reduced-motion:no-preference)');
 
@@ -509,10 +504,6 @@ function frame(){
   var lp2=clamp((-lr.top+.5*vh)/(lr.height-vh+.5*vh),0,1);
   LCH.forEach(function(c,i){c.style.transform='translateY('+(1-ease(seg(lp2,i*.025,i*.025+.2)))*105+'%)'});
   var me=ease(seg(lp2,.04,.34));MAP.style.opacity=me;MAP.style.transform='translateX('+(1-me)*18*W/100+'px)';
-  ROUTE.style.strokeDashoffset=(1-ease(seg(lp2,.3,.7)))*-0;
-  var ra=ease(seg(lp2,.22,.34)),rb=ease(seg(lp2,.62,.76));
-  PA.style.transform='translateY('+(-(1-ra)*60)+'px) scale('+ra+')';PB.style.transform='translateY('+(-(1-rb)*60)+'px) scale('+rb+')';PA.style.opacity=ra;PB.style.opacity=rb;
-  ROUTE.style.opacity=seg(lp2,.3,.34);ROUTE.style.clipPath='inset(0 '+(1-ease(seg(lp2,.34,.7)))*100+'% 0 0)';
   var pe=ease(seg(lp2,.35,.65)),pf=ease(seg(lp2,.5,.8));
   PHA.style.opacity=pe;PHA.style.transform='translate('+(-(1-pe)*30*W/100)+'px,0) rotate('+(-7+(1-pe)*-10)+'deg)';
   PHB.style.opacity=pf;PHB.style.transform='translate('+(-(1-pf)*45*W/100)+'px,0) rotate('+(5+(1-pf)*8)+'deg)';
