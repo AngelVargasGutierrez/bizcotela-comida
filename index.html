@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>La Bizcotela · Café y pastelería en Tacna · Carta y pedidos</title>
+<meta name="description" content="Pan de masa madre, postres, pizzas y café en Los Álamos 1995, Tacna. Mira los platos, la carta y arma tu pedido por WhatsApp. Propuesta de diseño de Vitruvio.">
+<meta name="theme-color" content="#fbf6ea">
+<link rel="icon" href="marca/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Figtree:wght@400..800&family=Yellowtail&display=swap" rel="stylesheet">
+<script>try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false})</script>
+<style>
+:root{--paper:#fbf6ea;--cream:#f4ead6;--ink:#2b2418;--mute:#6b6253;--forest:#34402c;--sage:#6d7961;--sage-l:#dfe5d6;--burg:#7a2c24;--honey:#c98b3e;--line:rgba(43,36,24,.14);--ease:cubic-bezier(.23,1,.32,1);--serif:'Fraunces',Georgia,serif;--sans:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;max-width:100%;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{overflow-x:clip;max-width:100%;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.02em;color:var(--forest)}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:99px;border:2px solid var(--forest);background:var(--forest);color:#fff;font:700 16px var(--sans);text-decoration:none;transition:transform .18s var(--ease),background .2s,color .2s}
+.btn:active{transform:scale(.96)}
+.btn.alt{background:transparent;color:var(--forest)}
+@media(hover:hover){.btn:hover{background:var(--burg);border-color:var(--burg);color:#fff}}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:40;background:rgba(251,246,234,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px var(--serif);color:var(--forest)}
+.brand img{width:40px;height:40px;border-radius:50%}
+nav{display:flex;gap:26px;font:600 15px var(--sans)}
+nav a{text-decoration:none;color:var(--mute);transition:color .2s}
+@media(hover:hover){nav a:hover{color:var(--burg)}}
+.hbtn{padding:10px 20px;font-size:15px}
+
+/* hero */
+.hero{min-height:100svh;padding:110px 0 70px;display:grid;align-items:center;background:radial-gradient(900px 600px at 82% 40%,var(--sage-l),transparent 70%),var(--paper)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(46px,7.2vw,112px);font-weight:500;font-variation-settings:'opsz' 144}
+.hero h1 em{display:block;color:var(--burg);font-style:italic;font-weight:400}
+.hero p.lead{max-width:470px;margin:26px 0 30px;font-size:19px;color:var(--mute)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .sig{font:400 30px var(--sans);font-family:'Yellowtail',cursive;color:var(--honey);margin-top:34px}
+.stage{position:relative;aspect-ratio:1;width:min(100%,640px);justify-self:center;touch-action:pan-y}
+.stage .disc{position:absolute;inset:9%;border-radius:50%;background:var(--c,#f59e0b);transition:background-color .8s var(--ease);box-shadow:inset 0 -30px 60px rgba(0,0,0,.18)}
+.stage .plate{position:absolute;inset:14%;display:grid;place-items:center}
+.stage .plate img{width:100%;filter:drop-shadow(0 28px 26px rgba(0,0,0,.35));animation:pfl 7s ease-in-out infinite}
+@keyframes pfl{50%{transform:translateY(-8px) rotate(1deg)}}
+.stage .ing{position:absolute;width:19%;left:calc(50% + var(--x) - 9.5%);top:calc(50% + var(--y) - 9.5%)}
+.stage .ing img{width:100%;filter:drop-shadow(0 12px 10px rgba(0,0,0,.32));animation:ifl var(--d,5s) ease-in-out infinite;animation-delay:var(--a,0s)}
+@keyframes ifl{50%{transform:translateY(-10px) rotate(5deg)}}
+.stage .plate,.stage .ing{opacity:0;transform:scale(.55) rotate(-12deg);transition:opacity .5s,transform .8s var(--ease)}
+.stage.in .plate,.stage.in .ing{opacity:1;transform:none}
+.stage.in .ing:nth-of-type(2){transition-delay:.05s}.stage.in .ing:nth-of-type(3){transition-delay:.1s}.stage.in .ing:nth-of-type(4){transition-delay:.15s}.stage.in .ing:nth-of-type(5){transition-delay:.2s}.stage.in .ing:nth-of-type(6){transition-delay:.25s}.stage.in .ing:nth-of-type(7){transition-delay:.3s}
+.cap{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.cap .t b{display:block;font:600 clamp(22px,2.6vw,32px) var(--serif);color:var(--forest);line-height:1.05}
+.cap .t span{font:600 14px var(--sans);color:var(--mute)}
+.cap .c{display:flex;align-items:center;gap:10px}
+.cap button{width:46px;height:46px;border-radius:50%;border:2px solid var(--forest);background:transparent;color:var(--forest);font-size:20px;transition:transform .16s var(--ease),background .2s}
+.cap button:active{transform:scale(.92)}
+@media(hover:hover){.cap button:hover{background:var(--forest);color:#fff}}
+.cap .n{font:600 15px var(--serif);min-width:60px;text-align:center;color:var(--mute)}
+.bar{position:absolute;left:0;right:0;bottom:-18px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--burg)}
+.bar.run i{animation:run var(--t,5s) linear forwards}
+@keyframes run{to{width:100%}}
+
+/* marquee */
+.strip{background:var(--forest);color:var(--cream);padding:30px 0 22px;overflow:hidden}
+.strip .tr{display:flex;gap:46px;width:max-content;animation:mq 80s linear infinite}
+.strip:hover .tr{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.strip button{background:none;border:0;color:inherit;text-align:center;flex:none;width:150px}
+.strip img{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 12px 10px rgba(0,0,0,.45));transition:transform .4s var(--ease)}
+.strip button span{display:block;margin-top:6px;font:600 14px var(--sans);opacity:.9}
+@media(hover:hover){.strip button:hover img{transform:scale(1.1) rotate(-4deg)}}
+
+/* secciones */
+section.s{padding:104px 0}
+.sh{max-width:640px;margin-bottom:40px}
+.sh h2{font-size:clamp(34px,4.6vw,64px)}
+.sh p{margin-top:14px;color:var(--mute);font-size:18px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:46px}
+.tab{padding:10px 20px;border-radius:99px;border:2px solid var(--forest);background:transparent;color:var(--forest);font:700 15px var(--sans);transition:background .2s,color .2s}
+.tab.on{background:var(--forest);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 26px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:0 22px 22px;margin-top:70px}
+.card .art{position:relative;height:130px}
+.card .art .d{position:absolute;left:50%;bottom:-6px;width:210px;aspect-ratio:1;border-radius:50%;background:var(--c);transform:translateX(-50%)}
+.card .art img{position:absolute;left:50%;bottom:-2px;width:240px;transform:translateX(-50%);filter:drop-shadow(0 18px 14px rgba(0,0,0,.35));transition:transform .5s var(--ease)}
+@media(hover:hover){.card:hover .art img{transform:translateX(-50%) rotate(7deg) scale(1.06)}}
+.card small{display:block;margin-top:122px;font:700 13px var(--sans);color:var(--burg)}
+.card h3{font-size:26px;margin:4px 0 8px}
+.card p{font-size:15px;color:var(--mute);min-height:46px}
+.card .f{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.card .f b{font:600 24px var(--serif);color:var(--forest)}
+.add{border:2px solid var(--forest);background:transparent;color:var(--forest);border-radius:99px;padding:9px 18px;font:700 14px var(--sans);transition:background .2s,color .2s,transform .16s var(--ease)}
+.add:active{transform:scale(.94)}
+@media(hover:hover){.add:hover{background:var(--forest);color:#fff}}
+
+/* ingredientes */
+.rec{background:var(--cream)}
+.rec .wrap{display:grid;grid-template-columns:260px 1fr;gap:40px}
+.chips{display:flex;flex-direction:column;gap:6px;max-height:560px;overflow:auto;padding-right:6px}
+.chips button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 14px;border-radius:14px;border:2px solid transparent;background:transparent;font:600 15px var(--sans);color:var(--ink)}
+.chips button i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.chips button.on{background:#fff;border-color:var(--forest)}
+.recipe{background:#fff;border-radius:28px;border:1px solid var(--line);padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.recipe .pl{position:relative;aspect-ratio:1}
+.recipe .pl .d{position:absolute;inset:8%;border-radius:50%;background:var(--c);transition:background-color .6s}
+.recipe .pl img{position:absolute;inset:6%;width:88%;filter:drop-shadow(0 22px 20px rgba(0,0,0,.35))}
+.recipe h3{font-size:clamp(28px,3.2vw,42px)}
+.recipe .meta{color:var(--burg);font:700 14px var(--sans);margin:8px 0 18px}
+.ings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.ings div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;font:600 12.5px/1.2 var(--sans)}
+.ings img{width:62px;height:62px;object-fit:contain;margin:0 auto 6px}
+
+/* carta */
+.carta .cols{columns:2;column-gap:60px}
+.cat{break-inside:avoid;margin-bottom:38px}
+.cat h3{font-size:30px;padding-bottom:10px;border-bottom:2px solid var(--forest);margin-bottom:6px}
+.cat .note{font:italic 400 15px var(--serif);color:var(--mute)}
+.cat li{list-style:none;display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.cat li .n{font:600 17px var(--sans)}
+.cat li .n small{display:block;font:400 13px/1.3 var(--sans);color:var(--mute)}
+.cat li .dt{flex:1;border-bottom:2px dotted rgba(43,36,24,.3);transform:translateY(-4px);min-width:16px}
+.cat li b{font:600 18px var(--serif);color:var(--forest);white-space:nowrap}
+.cat li .add{padding:4px 12px;font-size:16px}
+.fine{margin-top:6px;font-size:13px;color:var(--mute)}
+
+/* galería */
+.gal{columns:3;column-gap:16px}
+.gal figure{break-inside:avoid;margin-bottom:16px;border-radius:18px;overflow:hidden;background:var(--cream)}
+.gal img{width:100%;transition:transform .7s var(--ease)}
+@media(hover:hover){.gal figure:hover img{transform:scale(1.05)}}
+.gal figure{overflow:hidden}
+
+/* visita */
+.visit{background:var(--forest);color:var(--cream)}
+.visit h2{color:#fff}
+.visit .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.facts{display:grid;gap:18px;margin:26px 0 30px}
+.facts div{border-top:1px solid rgba(244,234,214,.25);padding-top:14px}
+.facts b{display:block;font:700 13px var(--sans);color:var(--honey);margin-bottom:2px}
+.facts span{font:500 19px var(--sans)}
+.visit .btn{background:var(--cream);border-color:var(--cream);color:var(--forest)}
+.visit .btn.alt{background:transparent;color:var(--cream)}
+@media(hover:hover){.visit .btn:hover{background:var(--honey);border-color:var(--honey);color:var(--ink)}}
+.mapc{background:var(--cream);border-radius:28px;padding:34px;text-align:center;color:var(--forest)}
+.mapc svg{width:100%;height:auto;display:block}
+.mapc p{font:600 22px var(--serif)}
+
+footer{padding:34px 0 120px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+footer img{width:46px;height:46px;border-radius:50%}
+footer a{color:var(--burg);font-weight:700}
+
+/* pedido */
+#cb{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:50;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 22px;border-radius:99px;background:var(--forest);color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:transform .45s var(--ease);font:600 16px var(--sans)}
+#cb.show{transform:translate(-50%,0)}
+#cb button{border:0;border-radius:99px;padding:11px 20px;font:700 15px var(--sans);background:var(--cream);color:var(--forest)}
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(20,24,16,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#sheet.on{opacity:1;visibility:visible}
+#sheet .p{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--paper);padding:26px 24px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s var(--ease)}
+#sheet.on .p{transform:none}
+#sheet h3{font-size:30px;margin-bottom:6px}
+#sheet ul{list-style:none;flex:1;overflow:auto;margin:14px 0}
+#sheet li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font:600 16px var(--sans)}
+#sheet .q{display:flex;align-items:center;gap:8px}
+#sheet .q button{width:32px;height:32px;border-radius:50%;border:2px solid var(--forest);background:transparent;color:var(--forest);font-size:18px;line-height:1}
+#sheet .tot{display:flex;justify-content:space-between;font:600 22px var(--serif);margin-bottom:6px}
+#sheet .x{position:absolute;right:18px;top:14px;border:0;background:none;font-size:26px;color:var(--mute)}
+#sheet .btn{justify-content:center;width:100%;background:#1f7a46;border-color:#1f7a46}
+#sheet small{display:block;margin:8px 0 0;font-size:12.5px;color:var(--mute);text-align:center}
+
+@media(max-width:980px){nav{display:none}.hero .wrap{grid-template-columns:1fr}.stage{order:-1;width:min(80vw,430px);margin:0 auto 64px}.hero{padding-top:84px}.grid{grid-template-columns:1fr 1fr}.rec .wrap{grid-template-columns:1fr}.chips{flex-direction:row;max-height:none;overflow-x:auto;padding:0 0 10px}.chips button{flex:none;white-space:nowrap}.recipe{grid-template-columns:1fr}.carta .cols{columns:1}.gal{columns:2}.visit .wrap{grid-template-columns:1fr}}
+@media(max-width:620px){section.s{padding:72px 0}.grid{grid-template-columns:1fr}.hero{padding-top:90px}.hero p.lead{font-size:17px}.ings{grid-template-columns:repeat(3,1fr)}.recipe{padding:22px}.cap .n{display:none}.strip button,.strip img{width:120px}.strip img{height:120px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#inicio"><img src="marca/logo.jpg" alt="Logo de La Bizcotela">La Bizcotela</a>
+<nav aria-label="Principal"><a href="#menu">Platos</a><a href="#ingredientes">Ingredientes</a><a href="#carta">Carta</a><a href="#galeria">Galería</a><a href="#visitanos">Visítanos</a></nav>
+<button class="btn hbtn" id="openc" type="button">Mi pedido</button></div></header>
+
+<main id="inicio">
+<section class="hero"><div class="wrap">
+ <div><h1>Hecho con calma,<em>servido con ganas.</em></h1>
+ <p class="lead">Pan de masa madre, postres, pizzas y café en Los Álamos 1995, Tacna. Mira lo que sale del horno y arma tu pedido por WhatsApp.</p>
+ <div class="cta"><a class="btn" href="#menu">Ver los platos</a><a class="btn alt" href="#carta">La carta completa</a></div>
+ <div class="sig">la Bizcotela · café · pastelería</div></div>
+ <div class="stage" id="stage" aria-live="polite">
+  <div class="disc"></div><div class="plate"><img id="hp" alt=""></div>
+  <div id="hi"></div>
+  <div class="cap"><div class="t"><b id="hn"></b><span id="hc"></span></div><div class="c"><button id="hprev" type="button" aria-label="Plato anterior">←</button><span class="n" id="hk"></span><button id="hnext" type="button" aria-label="Plato siguiente">→</button></div></div>
+  <div class="bar" id="hbar"><i></i></div>
+ </div>
+</div></section>
+<div class="strip" aria-label="Todos los platos"><div class="tr" id="tr"></div></div>
+
+<section class="s" id="menu"><div class="wrap">
+ <div class="sh"><h2>Lo que sale del horno</h2><p>Los platos de la casa. Toca "Agregar" y lo sumas a tu pedido.</p></div>
+ <div class="tabs" id="tabs" role="tablist"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="s rec" id="ingredientes"><div class="wrap">
+ <div><div class="sh" style="margin-bottom:22px"><h2>Qué lleva cada plato</h2></div><div class="chips" id="chips"></div></div>
+ <div class="recipe" id="recipe"></div>
+</div></section>
+
+<section class="s carta" id="carta"><div class="wrap">
+ <div class="sh"><h2>La carta</h2><p>Toda la carta con precios de referencia. Confirma disponibilidad y precio vigente con el local.</p></div>
+ <div class="cols" id="cols"></div>
+ <p class="fine">Precios tomados de una foto de la carta (2023). Las opciones (sabores, rellenos) se eligen al hacer el pedido.</p>
+</div></section>
+
+<section class="s" id="galeria" style="padding-top:20px"><div class="wrap">
+ <div class="sh"><h2>De su cocina a tu mesa</h2><p>Fotos de las historias de @labizcotela.oficial (Instagram), usadas como referencia en esta propuesta.</p></div>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="s visit" id="visitanos"><div class="wrap">
+ <div><h2>Pasa por la barra</h2>
+ <div class="facts"><div><b>Dirección</b><span>Los Álamos 1995, Tacna</span></div><div><b>Horario</b><span>Lunes a domingo, de 8:00 a 23:00</span></div><div><b>Otra sede</b><span>Av. San Martín 458</span></div><div><b>Pedidos</b><span>958 166 226 · WhatsApp</span></div></div>
+ <a class="btn" href="https://www.google.com/maps/search/?api=1&query=La%20Bizcotela%20Los%20%C3%81lamos%201995%20Tacna" target="_blank" rel="noopener">Abrir en Google Maps</a> <a class="btn alt" href="https://www.instagram.com/labizcotela.oficial/" target="_blank" rel="noopener">Instagram</a></div>
+ <div class="mapc"><div style="width:150px;margin:0 auto 14px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="100%" role="img" aria-label="Bizco, la mascota de La Bizcotela">
+<ellipse cx="150" cy="340" rx="82" ry="11" fill="#3f4a35" opacity=".22"/>
+<g class="legs"><rect x="108" y="296" width="30" height="36" rx="13" fill="#B87A33"/><rect x="162" y="296" width="30" height="36" rx="13" fill="#B87A33"/><ellipse cx="120" cy="333" rx="22" ry="9" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/><ellipse cx="180" cy="333" rx="22" ry="9" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/></g>
+<path d="M66 252 H234 L214 308 Q150 322 86 308 Z" fill="#6D7961"/>
+<g stroke="#F4EAD6" stroke-width="3" opacity=".55" fill="none"><path d="M92 254 L100 310"/><path d="M118 254 L122 314"/><path d="M146 254 V316"/><path d="M174 254 L178 314"/><path d="M202 254 L200 310"/></g>
+<path d="M56 258 Q46 128 150 118 Q254 128 244 258 Z" fill="#E0A04A" stroke="#B87A33" stroke-width="4" stroke-linejoin="round"/>
+<path d="M82 160 Q96 134 130 128" stroke="#F3C27A" stroke-width="9" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M64 196 Q66 140 150 128 Q234 140 236 196 q-12 20-25 2 q-10 24-23 0 q-12 22-24 0 q-11 24-24 0 q-12 22-24 0 q-11 18-24 -1 q-12 16-18 -1 Z" fill="#FBF4E4" stroke="#E6D7B6" stroke-width="3" stroke-linejoin="round"/>
+<g class="hat"><rect x="104" y="98" width="92" height="30" rx="8" fill="#6D7961"/><circle cx="116" cy="84" r="27" fill="#8A9A7C"/><circle cx="150" cy="70" r="34" fill="#93A486"/><circle cx="184" cy="84" r="27" fill="#8A9A7C"/><path d="M104 112 H196" stroke="#F4EAD6" stroke-width="3" opacity=".6"/><path d="M138 52 Q150 44 164 54" stroke="#B8C7AA" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+<g class="eyes"><ellipse cx="122" cy="208" rx="9" ry="12" fill="#2a1a10"/><ellipse cx="178" cy="208" rx="9" ry="12" fill="#2a1a10"/><circle cx="125" cy="203" r="3.4" fill="#fff"/><circle cx="181" cy="203" r="3.4" fill="#fff"/></g>
+<ellipse cx="100" cy="228" rx="12" ry="7.5" fill="#F29A8A" opacity=".7"/><ellipse cx="200" cy="228" rx="12" ry="7.5" fill="#F29A8A" opacity=".7"/>
+<path d="M134 226 Q150 246 166 226 Q150 232 134 226 Z" fill="#7A2C24" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="150" cy="276" r="19" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/><text x="147" y="285" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#3f4a35">B<tspan fill="#7A2C24">.</tspan></text>
+<g class="wave"><path d="M56 222 Q30 214 24 176" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="23" cy="168" r="13" fill="#F4EAD6" stroke="#B87A33" stroke-width="3"/></g>
+<g class="cup"><path d="M244 226 Q262 238 266 246" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M252 232 h34 v28 q0 14 -17 14 q-17 0 -17 -14 Z" fill="#FBF6EA" stroke="#6D7961" stroke-width="3"/><path d="M286 240 q14 2 12 14 q-2 10 -14 8" stroke="#6D7961" stroke-width="3" fill="none"/><rect x="254" y="236" width="30" height="8" fill="#5a3418"/><path d="M262 224 q-6 -10 0 -18 M274 224 q-6 -10 0 -18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>
+</svg></div><p>Te esperamos con el pan recién horneado.</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><img src="marca/logo.jpg" alt=""><span>Propuesta de diseño web creada por Vitruvio. No es el sitio oficial de La Bizcotela; las fotos y la carta son de referencia.</span></div></footer>
+
+<div id="cb" role="status"><span id="cbt"></span><button id="cbo" type="button">Ver pedido</button></div>
+<div id="sheet" role="dialog" aria-label="Mi pedido"><div class="p"><button class="x" id="cx" type="button" aria-label="Cerrar">✕</button><h3>Mi pedido</h3><small style="text-align:left;margin:0">Se envía por WhatsApp al local. Si actualizas la página, el pedido empieza de cero.</small><ul id="cl"></ul><div class="tot"><span>Total de referencia</span><span>S/ <span id="ctt">0</span></span></div><a class="btn" id="cw" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a><small>Se abre WhatsApp con el mensaje listo; tú decides si lo envías. Los ítems "Consultar" no suman al total.</small></div></div>
+
+<script>
+const DISHES=[['mousse-mango','Mousse de mango','MANGO','#F59E0B','Postres',['Mango entero','Trozos de mango','Brownie','Crema chantilly','Menta','Virutas de chocolate'],9],
+['escalopin-lomo','Escalopín de lomo','ESCALOPÍN','#B91C1C','Sánguches y pizza',['Pan','Carne de res','Champiñones','Queso fundido','Pimiento rojo','Ajo y perejil'],null],
+['lomo-guacamolero','Sánguche lomo guacamolero','GUACAMOLERO','#4D7C0F','Sánguches y pizza',['Palta','Carne','Pan','Tomate','Cebolla','Limón'],null],
+['pizza-pepperoni','Pizza pepperoni','PIZZA','#DC2626','Sánguches y pizza',['Masa madre','Mozzarella','Pepperoni','Salsa de tomate','Tomate y albahaca','Orégano'],46],
+['enrollado-frambuesa','Enrollado de frambuesa y cacao','FRAMBUESA','#E11D48','Panadería',['Frambuesa','Chocolate oscuro','Masa enrollada','Mantequilla','Mermelada roja','Harina'],null],
+['croissants-clasicos','Croissants clásicos','CROISSANTS','#D97706','Panadería',['Harina','Mantequilla','Leche','Levadura','Azúcar','Huevo y sal'],10],
+['hogaza-artesanal','Hogaza artesanal','HOGAZA','#92400E','Panadería',['Masa','Aceitunas negras','Aceitunas verdes','Ajonjolí','Aceite de oliva','Sal gruesa'],null],
+['medias-lunas','Medias lunas con crema','MEDIAS LUNAS','#EAB308','Panadería',['Crema pastelera','Masa enrollada','Mantequilla','Azúcar glas','Huevos y vainilla','Leche y miel'],3],
+['galletones','Galletones gourmet','GALLETONES','#78350F','Postres',['Avellanas','Caramelo','Chocolate y chips','Pasas','Mantequilla y azúcar rubia','Cacao'],null],
+['red-velvet','Torta red velvet','RED VELVET','#991B1B','Postres',['Crema blanca','Leche y crema','Puré rojo','Cacao','Harina','Vainilla'],null],
+['trio-tartaletas','Trío de tartaletas','TARTALETAS','#CA8A04','Postres',['Maracuyá','Rizos de chocolate','Base de tarta','Crema pastelera','Frambuesa y menta','Mantequilla y azúcar'],14],
+['roast-beef','Sándwich de roast beef','ROAST BEEF','#7F1D1D','Sánguches y pizza',['Pan','Roast beef','Queso suizo','Tomate','Lechuga','Mostaza'],null],
+['lemon-pie','Pie de limón merengado','LEMON PIE','#FACC15','Postres',['Limones','Merengue','Huevos','Mantequilla','Azúcar','Crema de limón'],null],
+['torta-chocolate','Torta de chocolate','CHOCOLATE','#3F2318','Postres',['Chocolate oscuro','Cacao','Crema','Azúcar','Huevos','Fresas'],15],
+['charlotte-fresa','Charlotte de fresa','FRESA','#DB2777','Postres',['Fresa','Fresa partida','Menta','Soletilla','Pétalo comestible','Crema'],null],
+['alfajores','Alfajores argentinos','ALFAJORES','#A16207','Postres',['Galleta','Chocolate negro','Chocolate blanco','Manjar','Coco','Alfajor'],5],
+['pan-brioche','Pan brioche','BRIOCHE','#C2410C','Panadería',['Mantequilla','Huevo','Harina','Queso','Orégano','Migas de pan'],null],
+['croissant-pistacho','Croissant de pistacho','PISTACHO','#65A30D','Panadería',['Pistacho','Pistacho molido','Hojaldre','Crema','Mantequilla','Malvaviscos'],10]];
+const MENU={
+ 'Pizzas':{note:'Masa madre',items:[['Americana',35],['Vegetariana',37],['Margarita',36],['Hawaiana',39],['Tropical',41],['Diabla',42],['Quatro Quesos',43],['Argentina',46],['Peperoni',46],['Lomo Saltado',49],['Bizcotela',52,'La de la casa'],['Carnívora',53],['La Brava',58],['La Glotona',60]]},
+ 'Spring rolls y pan':{items:[['Spring rolls Capresse (6 un.)',23],['Spring rolls Mixto (6 un.)',25],['Spring rolls Lomo (6 un.)',27],['Pan al ajo',13,'Amor sin beso… pizza sin queso']]},
+ 'Postres':{items:[['Cheesecake',15,'Horneado, de maracuyá'],['Supreme',14,'Manzana y limón · maracumango'],['Ópera',14,'Clásica o de fresa'],['San Honoré',14],['Tartaleta',14,'Fresa, limón, mango, pavlova o frutos de estación'],['Mousse',9,'Mango, princesa o mocaccino'],['Éclair',7,'Avellanas, caramelo o chocolate'],['Brownie',8],['Alfajor argentino',5],['Profiteroles',4.5],['Media luna',3,'Clásica, manjar o crema pastelera'],['Roll de canela',4],['Box de macarons',16],['Porción de torta',15]]},
+ 'Croissants':{items:[['Croissant',10,'Limón, pistacho, manzana o chocolate'],['Croissant mixto',null],['Croissant de pollo',null],['Croissant pollo con palta',null]]},
+ 'Sánguches':{note:'Pan de masa madre',items:[['Baguettino',null,'Ave César, Caprese, Lechón al horno, Pollo charra, Butifarra, Churrasco, Lomo guacamolero y más'],['Miga',null,'Mixto completo, triple vegetariano, triple Bizcotela, triple pollo palta'],['Hamburguesa',null,'Clásica, Hawaiana, Americana, Doble o Royalty']]},
+ 'Salchipapas':{items:[['La de siempre',20],['Especial',29],['Anticuchera',35]]},
+ 'Bebidas y helados':{items:[['Milkshake',16,'Oreo, mango, fresa, ópera, vainilla, chocolate o lúcuma'],['Helado de tres bolas',null],['Banana split',null],['Copa de helado',null],['Café, americano y caramel latte',null,'Consulta precios en la tienda']]}
+};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const IMG='assets/plat/',esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ORB=[[-.5,-.34],[.5,-.38],[-.58,.1],[.58,.14],[-.2,-.56],[.18,.56]];
+const PRICE=d=>d[6]!=null?'S/ '+d[6]:'Consultar';
+
+/* pedido */
+const cart={};
+function upd(){const it=Object.values(cart).filter(i=>i.q>0),n=it.reduce((a,i)=>a+i.q,0),t=it.reduce((a,i)=>a+(i.p||0)*i.q,0);
+ $('#cbt').textContent=n+(n===1?' producto':' productos')+(t?' · S/ '+(t%1?t.toFixed(2):t):'');$('#cb').classList.toggle('show',n>0);$('#ctt').textContent=t%1?t.toFixed(2):t;
+ $('#cl').innerHTML=it.length?it.map(i=>`<li><span>${esc(i.n)}</span><span class="q"><button data-n="${esc(i.n)}" data-d="-1" aria-label="Quitar uno">−</button>${i.q}<button data-n="${esc(i.n)}" data-d="1" aria-label="Agregar uno">+</button></span></li>`).join(''):'<li>Aún no agregas nada.</li>';
+ const lines=it.map(i=>`• ${i.q} × ${i.n}${i.p!=null?' (S/ '+i.p+')':''}`).join('\n');
+ $('#cw').href='https://wa.me/51958166226?text='+encodeURIComponent('Hola La Bizcotela, quiero hacer este pedido:\n'+lines+(t?'\nTotal de referencia: S/ '+t:'')+'\n¿Me confirman disponibilidad?');
+ if(!n)$('#sheet').classList.remove('on')}
+function add(n,p){cart[n]=cart[n]||{n,p,q:0};cart[n].q++;upd();const b=$('#cb');b.animate([{transform:'translate(-50%,0) scale(1)'},{transform:'translate(-50%,0) scale(1.06)'},{transform:'translate(-50%,0) scale(1)'}],{duration:260})}
+$('#cl').onclick=e=>{const b=e.target.closest('button[data-n]');if(!b)return;const i=Object.values(cart).find(x=>x.n===b.dataset.n);if(i){i.q=Math.max(0,i.q+ +b.dataset.d);upd()}};
+['#cbo','#openc'].forEach(s=>$(s).onclick=()=>$('#sheet').classList.add('on'));$('#cx').onclick=()=>$('#sheet').classList.remove('on');$('#sheet').onclick=e=>{if(e.target.id==='sheet')e.target.classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classList.remove('on')});
+
+/* hero */
+const stage=$('#stage'),hbar=$('#hbar');let hi=0,timer=null,paused=false;
+function showHero(i,dir){hi=(i+DISHES.length)%DISHES.length;const d=DISHES[hi];stage.classList.remove('in');hbar.classList.remove('run');void stage.offsetWidth;
+ stage.style.setProperty('--c',d[3]);$('#hp').src=IMG+d[0]+'.webp';$('#hp').alt=d[1];
+ $('#hi').innerHTML=d[5].map((n,k)=>`<div class="ing" style="--x:${ORB[k][0]*50}%;--y:${ORB[k][1]*50}%;--d:${4.4+k*.45}s;--a:${-k*.8}s"><img src="${IMG+d[0]}-${k}.webp" alt="${esc(n)}"></div>`).join('');
+ $('#hn').textContent=d[1];$('#hc').textContent=d[4]+' · '+PRICE(d);$('#hk').textContent=String(hi+1).padStart(2,'0')+' / '+DISHES.length;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{stage.classList.add('in');if(!reduce&&!paused){hbar.classList.add('run')}}));
+ const nx=DISHES[(hi+1)%DISHES.length];new Image().src=IMG+nx[0]+'.webp';clearTimeout(timer);if(!reduce)timer=setTimeout(()=>showHero(hi+1),5200)}
+$('#hprev').onclick=()=>showHero(hi-1);$('#hnext').onclick=()=>showHero(hi+1);
+stage.addEventListener('pointerenter',()=>{paused=true;clearTimeout(timer);hbar.classList.remove('run')});stage.addEventListener('pointerleave',()=>{paused=false;showHero(hi)});
+let sx=null;stage.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clientX});addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)showHero(hi+(dx<0?1:-1))});
+hbar.style.setProperty('--t','5.2s');
+
+/* tira */
+const tr=$('#tr');tr.innerHTML=[...DISHES,...DISHES].map((d,i)=>`<button type="button" data-i="${i%DISHES.length}" aria-label="${esc(d[1])}"><img loading="lazy" src="${IMG+d[0]}.webp" alt=""><span>${esc(d[1])}</span></button>`).join('');
+tr.onclick=e=>{const b=e.target.closest('button');if(b){selRec(+b.dataset.i);$('#ingredientes').scrollIntoView({behavior:reduce?'auto':'smooth'})}};
+
+/* platos */
+const CATS=['Todos','Panadería','Sánguches y pizza','Postres'];let cat='Todos';
+const tabs=$('#tabs');CATS.forEach(c=>{const b=document.createElement('button');b.className='tab'+(c===cat?' on':'');b.textContent=c;b.setAttribute('role','tab');b.onclick=()=>{cat=c;$$('.tab',tabs).forEach(t=>t.classList.toggle('on',t===b));drawGrid()};tabs.append(b)});
+function drawGrid(){const g=$('#grid');g.innerHTML=DISHES.filter(d=>cat==='Todos'||d[4]===cat).map(d=>`<article class="card" style="--c:${d[3]}"><div class="art"><i class="d"></i><img loading="lazy" src="${IMG+d[0]}.webp" alt="${esc(d[1])}"></div><small>${d[4]}</small><h3>${esc(d[1])}</h3><p>${d[5].slice(0,4).join(' · ')}</p><div class="f"><b>${PRICE(d)}</b><button class="add" type="button" data-n="${esc(d[1])}">Agregar</button></div></article>`).join('')}
+$('#grid').onclick=e=>{const b=e.target.closest('.add');if(!b)return;const d=DISHES.find(x=>x[1]===b.dataset.n);add(d[1],d[6])};drawGrid();
+
+/* ingredientes */
+const chips=$('#chips'),rec=$('#recipe');chips.innerHTML=DISHES.map((d,i)=>`<button type="button" data-i="${i}" style="--c:${d[3]}"><i></i>${esc(d[1])}</button>`).join('');
+function selRec(i){const d=DISHES[i];$$('button',chips).forEach((b,k)=>b.classList.toggle('on',k===i));
+ rec.innerHTML=`<div class="pl" style="--c:${d[3]}"><i class="d"></i><img src="${IMG+d[0]}.webp" alt="${esc(d[1])}"></div><div><h3>${esc(d[1])}</h3><div class="meta">${d[4]} · ${PRICE(d)}</div><div class="ings">${d[5].map((n,k)=>`<div><img loading="lazy" src="${IMG+d[0]}-${k}.webp" alt="">${esc(n)}</div>`).join('')}</div><button class="add" type="button" id="radd">Agregar al pedido</button></div>`;
+ $('#radd').onclick=()=>add(d[1],d[6])}
+chips.onclick=e=>{const b=e.target.closest('button');if(b)selRec(+b.dataset.i)};selRec(0);
+
+/* carta */
+$('#cols').innerHTML=Object.entries(MENU).map(([k,g])=>`<div class="cat"><h3>${k}</h3>${g.note?`<div class="note">${g.note}</div>`:''}<ul>${g.items.map(([n,p,d])=>`<li><span class="n">${esc(n)}${d?`<small>${esc(d)}</small>`:''}</span><i class="dt"></i><b>${p!=null?'S/ '+p:'Consultar'}</b><button class="add" type="button" data-n="${esc(n)}" data-p="${p==null?'':p}" aria-label="Agregar ${esc(n)}">+</button></li>`).join('')}</ul></div>`).join('');
+$('#cols').onclick=e=>{const b=e.target.closest('.add');if(b)add(b.dataset.n,b.dataset.p===''?null:+b.dataset.p)};
+
+/* galería */
+const PH=[['fiestas','Fiestas con tortas'],['torta-pera','Torta de pera'],['charlotte','Charlotte de fresa'],['tronco-lucuma','Tronco de lúcuma'],['mousse-mango','Mousse de mango'],['croissants','Croissants'],['alfajores','Alfajores'],['queque','Queque'],['hogaza','Hogaza'],['pizza-peperoni','Pizza peperoni'],['medias-lunas','Medias lunas'],['galletones','Galletones'],['pizza-tropical','Pizza tropical'],['brioche','Brioche'],['lomo-guacamolero','Lomo guacamolero'],['escalopin','Escalopín'],['croissant-pistacho','Croissant de pistacho']];
+$('#gal').innerHTML=PH.map(([f,t])=>`<figure><img loading="lazy" src="assets/hist/${f}.jpg" alt="${t}"></figure>`).join('');
+upd();showHero(0);
+</script>
+</body>
+</html>
