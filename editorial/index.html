@@ -25,14 +25,14 @@ a{color:inherit}
 .bar a{font:600 .85rem/1 var(--sans);text-decoration:none;border:1.5px solid currentColor;border-radius:99px;padding:10px 16px}
 
 /* escena base: alta, con un escenario fijo */
-.scene{position:relative;height:185vh}
+.scene{position:relative;height:170vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:grid;place-items:center}
 .word{position:absolute;left:50%;top:46%;white-space:nowrap;font:800 12vw/.8 var(--serif);letter-spacing:-.045em;text-transform:uppercase;will-change:transform,opacity;pointer-events:none}
 .plate{position:absolute;left:50%;top:52%;width:min(74vw,880px,72vh*1.45);height:auto;will-change:transform;filter:drop-shadow(0 28px 30px rgba(0,0,0,.28))}
 .ing{position:absolute;left:50%;top:52%;width:clamp(64px,14vw,170px);height:auto;will-change:transform,opacity;filter:drop-shadow(0 12px 14px rgba(0,0,0,.25))}
 
 /* hero */
-.hero{background:var(--green);color:var(--cream);height:150vh}
+.hero{background:var(--green);color:var(--cream);height:130vh}
 .hero .word{font-size:15vw;top:40%;color:var(--cream)}
 .hero .plate{width:min(62vw,760px,60vh*1.45)}
 .hero .tag{position:absolute;left:clamp(16px,3vw,36px);bottom:clamp(20px,5vh,48px);max-width:30ch;font-size:1rem;line-height:1.5;opacity:.9}
@@ -166,6 +166,7 @@ a{color:inherit}
 .legal{margin-top:12vh;font-size:.8rem;opacity:.6;max-width:70ch;line-height:1.6}
 
 @media (max-width:700px){
+ .gal .note{left:16px;right:auto;top:178px;text-align:left;max-width:32ch;font-size:.75rem}
  .hero .word{font-size:16vw}
  .stage .scroll{display:none}
  .cap h2{font-size:1.5rem}
@@ -358,7 +359,7 @@ function frame(){
  } else {place($('.plate',hs),0,0,1,0);place($('.word',hs),0,0,1,0)}
 
  scenes.forEach(function(s){
-  var r=s.getBoundingClientRect(),p=reduce?.85:clamp(-r.top/(r.height-vh),0,1);
+  var r=s.getBoundingClientRect(),p=reduce?.85:clamp((-r.top+.55*vh)/(r.height-vh+.55*vh),0,1);
   if(r.bottom<-50||r.top>vh+50)return;
   var disc=$('.disc',s),plate=$('.plate',s),word=$('.word',s),cap=$('.cap',s),ings=s.querySelectorAll('.ing');
   var o=ease(seg(p,0,.2));                       // 0..1: se abre el color
